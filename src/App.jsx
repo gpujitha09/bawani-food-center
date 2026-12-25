@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { CartProvider, useCart } from './context/CartContext.jsx';
+import { LanguageProvider } from './context/LanguageContext.jsx';
 import { createSmoothScroll } from './lib/smooth-scroll.js';
 import Home from './pages/Home.jsx';
 
@@ -23,8 +24,10 @@ function Site() {
 
 export default function App() {
   return (
-    <CartProvider>
-      <Site />
-    </CartProvider>
+    <LanguageProvider>
+      <CartProvider>
+        <Site />
+      </CartProvider>
+    </LanguageProvider>
   );
 }

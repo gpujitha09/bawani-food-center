@@ -7,11 +7,13 @@ export function parseIndianMobile(value) {
   return match ? match[1] : null;
 }
 
+// The validators return { fieldName: errorCode }. The text for each code is in
+// src/i18n, under errors.
 function validateContact({ name, phone }) {
   const errors = {};
-  if (!name.trim()) errors.name = 'Enter your name.';
-  if (!phone.trim()) errors.phone = 'Enter your phone number.';
-  else if (!parseIndianMobile(phone)) errors.phone = 'Enter a 10-digit Indian mobile number.';
+  if (!name.trim()) errors.name = 'nameRequired';
+  if (!phone.trim()) errors.phone = 'phoneRequired';
+  else if (!parseIndianMobile(phone)) errors.phone = 'phoneInvalid';
   return errors;
 }
 
@@ -20,13 +22,13 @@ export const validateCustomer = validateContact;
 export function validateEnquiry(values, today = toDateInputValue(new Date())) {
   const errors = validateContact(values);
   const guests = Number(values.guests);
-  if (!values.functionType) errors.functionType = 'Choose the type of function.';
-  if (!values.eventDate) errors.eventDate = 'Choose the event date.';
-  else if (values.eventDate < today) errors.eventDate = 'Choose today or a later date.';
-  if (!values.guests) errors.guests = 'Enter the number of guests.';
-  else if (!Number.isInteger(guests) || guests < 1) errors.guests = 'Enter a whole number, 1 or more.';
-  if (!values.foodPreference) errors.foodPreference = 'Choose veg, non-veg or both.';
-  if (!values.foodItems.trim()) errors.foodItems = 'List the food items you would like.';
-  if (!values.location.trim()) errors.location = 'Enter the event location.';
+  if (!values.functionType) errors.functionType = 'functionTypeRequired';
+  if (!values.eventDate) errors.eventDate = 'eventDateRequired';
+  else if (values.eventDate < today) errors.eventDate = 'eventDatePast';
+  if (!values.guests) errors.guests = 'guestsRequired';
+  else if (!Number.isInteger(guests) || guests < 1) errors.guests = 'guestsInvalid';
+  if (!values.foodPreference) errors.foodPreference = 'foodPreferenceRequired';
+  if (!values.foodItems.trim()) errors.foodItems = 'foodItemsRequired';
+  if (!values.location.trim()) errors.location = 'locationRequired';
   return errors;
 }

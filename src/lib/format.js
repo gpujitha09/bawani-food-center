@@ -13,9 +13,9 @@ export function toDateInputValue(date) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
-export function formatDate(inputValue) {
+export function formatDate(inputValue, locale) {
   const [year, month, day] = inputValue.split('-').map(Number);
-  return new Date(year, month - 1, day).toLocaleDateString('en-IN', {
+  return new Date(year, month - 1, day).toLocaleDateString(locale, {
     weekday: 'long',
     day: 'numeric',
     month: 'long',

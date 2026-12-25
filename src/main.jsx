@@ -7,6 +7,7 @@ import '@fontsource/poppins/latin-700.css';
 // The rupee sign is in these subsets.
 import '@fontsource/poppins/latin-ext-400.css';
 import '@fontsource/poppins/latin-ext-600.css';
+import '@fontsource-variable/anek-telugu/wght.css';
 import './index.css';
 import App from './App.jsx';
 

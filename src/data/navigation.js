@@ -1,8 +1,3 @@
-// Each id is the id of a section on the page.
-export const navLinks = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'menu', label: 'Our Menu' },
-  { id: 'bulk-orders', label: 'Bulk Orders' },
-  { id: 'contact', label: 'Contact' },
-];
+// The page sections in the navigation, by section id. Their labels are in
+// src/i18n, under nav.links.
+export const navSections = ['home', 'about', 'menu', 'bulk-orders', 'contact'];

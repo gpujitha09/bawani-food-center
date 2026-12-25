@@ -1,50 +1,55 @@
 import { siteConfig } from '../data/siteConfig.js';
+import { languages, translations } from '../i18n/index.js';
 import { formatDate, formatPrice } from './format.js';
 import { parseIndianMobile } from './validation.js';
 
-export function whatsappUrl(message = `Hello ${siteConfig.name}, I would like to place an order.`) {
+export function whatsappUrl(message) {
   return `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
 const formatPhone = (phone) => `+91 ${parseIndianMobile(phone)}`;
 
+// Both messages are written in the language the customer is using.
 // *text* is WhatsApp's bold.
-export function buildOrderMessage({ customer, lines, total }) {
+export function buildOrderMessage({ customer, lines, total }, language) {
+  const { message: m } = translations[language];
   return [
-    `*New order for ${siteConfig.name}*`,
+    `*${m.orderTitle}*`,
     '',
-    `Name: ${customer.name.trim()}`,
-    `Phone: ${formatPhone(customer.phone)}`,
+    `${m.name}: ${customer.name.trim()}`,
+    `${m.phone}: ${formatPhone(customer.phone)}`,
     '',
-    '*Items*',
+    `*${m.items}*`,
     ...lines.map(({ item, quantity }, index) =>
-      `${index + 1}. ${item.name} x ${quantity} = ${formatPrice(item.price * quantity)}`),
+      `${index + 1}. ${item.name[language]} x ${quantity} = ${formatPrice(item.price * quantity)}`),
     '',
-    `*Total: ${formatPrice(total)}*`,
+    `*${m.total}: ${formatPrice(total)}*`,
     '',
-    'Please confirm my order and the final amount.',
+    m.orderEnd,
   ].join('\n');
 }
 
-export function buildEnquiryMessage(values) {
+export function buildEnquiryMessage(values, language) {
+  const { message: m, bulk } = translations[language];
+  const { locale } = languages.find(({ id }) => id === language);
   const instructions = values.instructions.trim();
   return [
-    `*Bulk order enquiry for ${siteConfig.name}*`,
+    `*${m.enquiryTitle}*`,
     '',
-    `Name: ${values.name.trim()}`,
-    `Phone: ${formatPhone(values.phone)}`,
+    `${m.name}: ${values.name.trim()}`,
+    `${m.phone}: ${formatPhone(values.phone)}`,
     '',
-    '*Event details*',
-    `Function: ${values.functionType}`,
-    `Date: ${formatDate(values.eventDate)}`,
-    `Guests: ${Number(values.guests)}`,
-    `Location: ${values.location.trim()}`,
+    `*${m.event}*`,
+    `${m.functionType}: ${bulk.functionTypes[values.functionType]}`,
+    `${m.date}: ${formatDate(values.eventDate, locale)}`,
+    `${m.guests}: ${Number(values.guests)}`,
+    `${m.location}: ${values.location.trim()}`,
     '',
-    '*Food*',
-    `Preference: ${values.foodPreference}`,
-    `Items: ${values.foodItems.trim()}`,
-    ...(instructions ? ['', `Additional instructions: ${instructions}`] : []),
+    `*${m.food}*`,
+    `${m.preference}: ${bulk.preferences[values.foodPreference]}`,
+    `${m.items}: ${values.foodItems.trim()}`,
+    ...(instructions ? ['', `${m.instructions}: ${instructions}`] : []),
     '',
-    'Please confirm the menu and pricing.',
+    m.enquiryEnd,
   ].join('\n');
 }

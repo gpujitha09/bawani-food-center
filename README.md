@@ -15,6 +15,17 @@ bulk order enquiries. React, Vite and Tailwind CSS. No backend and no online pay
 3. `public/images/`: replace the stock photos with the restaurant's own.
 4. `src/data/photoCredits.js`: remove a credit once its photo is replaced.
 5. `src/data/siteConfig.js`: set `showSampleNotice` to `false`.
+6. Ask a Telugu speaker at the restaurant to read the Telugu text, and check the
+   spelling of the name in `siteConfig.js` against the signboard.
+
+## Languages
+
+The site is in English (default) and Telugu, chosen with the switcher in the header.
+
+- `src/i18n/en.js` and `src/i18n/te.js`: all interface text, with the same keys in both
+- `src/data/siteConfig.js` and `src/data/menuData.js`: text with `en` and `te` versions
+
+When you change text, change both languages.
 
 ## Where things are
 

@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
+import { useLanguage } from '../context/LanguageContext.jsx';
 import { categories, menuItems } from '../data/menuData.js';
 import { siteConfig } from '../data/siteConfig.js';
 import { ScrollTrigger } from '../lib/gsap.js';
 import FoodCard from './FoodCard.jsx';
-
-const filters = [{ id: 'all', name: 'All' }, ...categories];
 
 // Footer links point at #menu-<category>, which also selects that filter.
 function categoryFromHash(hash) {
@@ -13,7 +12,9 @@ function categoryFromHash(hash) {
 }
 
 export default function Menu() {
+  const { language, t, pick } = useLanguage();
   const [active, setActive] = useState(() => categoryFromHash(window.location.hash) ?? 'all');
+  const filters = [{ id: 'all', name: t.menu.all }, ...categories.map(({ id, name }) => ({ id, name: pick(name) }))];
   const items = active === 'all' ? menuItems : menuItems.filter((item) => item.category === active);
 
   // Listens for clicks, not hashchange, so clicking the same link twice works.
@@ -27,25 +28,25 @@ export default function Menu() {
     return () => document.removeEventListener('click', onClick);
   }, []);
 
-  // Filtering changes the page height, so scroll positions are measured again.
-  useEffect(() => ScrollTrigger.refresh(), [active]);
+  // Filtering and switching language change the page height, so scroll positions are measured again.
+  useEffect(() => ScrollTrigger.refresh(), [active, language]);
 
   return (
     <section id="menu" className="bg-cream py-20 lg:py-28">
       {categories.map(({ id }) => <span key={id} id={`menu-${id}`} />)}
       <div className="container-page">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <h2 className="section-title">Our Menu</h2>
+          <h2 className="section-title">{t.menu.title}</h2>
           {siteConfig.showSampleNotice && (
             <p className="max-w-md text-muted">
-              Sample menu and prices, shown for preview. The restaurant will confirm the final list.
+              {t.menu.sampleNotice}
             </p>
           )}
         </div>
 
         <div
           role="group"
-          aria-label="Filter the menu by category"
+          aria-label={t.menu.filterLabel}
           className="-mx-5 mt-8 flex gap-2.5 overflow-x-auto px-5 py-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0"
         >
           {filters.map(({ id, name }) => (
@@ -61,7 +62,7 @@ export default function Menu() {
           ))}
         </div>
         <p role="status" className="sr-only">
-          {items.length} {items.length === 1 ? 'dish' : 'dishes'} shown
+          {t.menu.shown(items.length)}
         </p>
 
         {items.length > 0 ? (
@@ -70,7 +71,7 @@ export default function Menu() {
           </ul>
         ) : (
           <p className="mt-8 rounded-card bg-white p-10 text-center text-muted">
-            No dishes in this category yet. Choose another category to keep browsing.
+            {t.menu.empty}
           </p>
         )}
       </div>

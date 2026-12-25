@@ -1,3 +1,4 @@
+import { useLanguage } from '../context/LanguageContext.jsx';
 import { siteConfig } from '../data/siteConfig.js';
 
 // Lucide no longer ships brand icons, so these are drawn in the same style.
@@ -22,6 +23,8 @@ const networks = [
 const boxClass = 'grid size-11 place-items-center rounded-full border border-white/25';
 
 export default function SocialLinks() {
+  const { t } = useLanguage();
+
   return (
     <ul className="flex gap-3">
       {networks.map(({ id, name, shape }) => {
@@ -38,7 +41,7 @@ export default function SocialLinks() {
                 {icon}
               </a>
             ) : (
-              <span role="img" aria-label={`${name}, link coming soon`} title={`${name}, link coming soon`} className={`${boxClass} text-gray-400`}>
+              <span role="img" aria-label={t.footer.socialSoon(name)} title={t.footer.socialSoon(name)} className={`${boxClass} text-gray-400`}>
                 {icon}
               </span>
             )}

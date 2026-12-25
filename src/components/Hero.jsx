@@ -1,11 +1,13 @@
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { useEffect, useRef } from 'react';
+import { useLanguage } from '../context/LanguageContext.jsx';
 import { gsap, media } from '../lib/gsap.js';
 import { whatsappUrl } from '../lib/whatsapp.js';
 import Button from './Button.jsx';
 import HeroIngredients from './HeroIngredients.jsx';
 
 export default function Hero() {
+  const { t } = useLanguage();
   const sectionRef = useRef(null);
 
   // The plates roll into place, then turn slowly as the page scrolls.
@@ -33,21 +35,20 @@ export default function Hero() {
 
       <div className="container-page relative grid items-center gap-10 pt-12 pb-10 sm:pt-16 lg:min-h-[min(46rem,calc(100dvh-4.5rem))] lg:grid-cols-[1.02fr_1fr] lg:gap-6 lg:py-14">
         <div className="max-w-xl">
-          <h1 className="text-[2.6rem] leading-[1.08] font-bold tracking-tight sm:text-6xl xl:text-[4.25rem]">
-            Delicious Food, Made Fresh for You!
+          <h1 className="hero-title text-[2.6rem] leading-[1.08] font-bold tracking-tight sm:text-6xl xl:text-[4.25rem]">
+            {t.hero.title}
           </h1>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-gray-600">
-            Enjoy delicious fast food, flavourful Indian dishes and freshly prepared favourites at Bawani Fast
-            Food Center.
+            {t.hero.text}
           </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button href="#menu">
-              Explore Our Menu
+              {t.hero.explore}
               <ArrowRight aria-hidden="true" className="size-5" />
             </Button>
-            <Button href={whatsappUrl()} external variant="secondary">
+            <Button href={whatsappUrl(t.message.greeting)} external variant="secondary">
               <MessageCircle aria-hidden="true" className="size-5" />
-              Order on WhatsApp
+              {t.hero.whatsapp}
             </Button>
           </div>
         </div>
@@ -57,7 +58,7 @@ export default function Hero() {
             <img
               data-plate-turn
               src={`${base}images/sections/hero-platter.webp`}
-              alt="Tandoori chicken platter with fresh salad and lime"
+              alt={t.hero.platterAlt}
               width="1000"
               height="1000"
               fetchPriority="high"
@@ -68,7 +69,7 @@ export default function Hero() {
             <img
               data-plate-turn
               src={`${base}images/sections/hero-noodles.webp`}
-              alt="Bowl of vegetable noodles with spring onion"
+              alt={t.hero.noodlesAlt}
               width="600"
               height="600"
               className="aspect-square w-full rounded-full shadow-[0_24px_36px_-14px_rgb(67_20_7/0.5)] ring-8 ring-white"
