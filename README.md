@@ -35,6 +35,7 @@ Drop `--dry-run` to download into `public/assets/polyhaven/`. All assets are CC0
 
 ## Publishing
 
-Every push to `main` builds the site and publishes it to GitHub Pages
-(`.github/workflows/deploy.yml`). To turn this on, open the repository's
-Settings > Pages and set Source to GitHub Actions.
+The live site is https://bawani-food-center.vercel.app, hosted on Vercel. Pushing to
+GitHub does not update it yet. To publish a change, run:
+
+    npx vercel deploy --prod
