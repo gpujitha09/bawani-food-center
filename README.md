@@ -43,10 +43,3 @@ When you change text, change both languages.
     npm run assets -- get hamburger_buns --dry-run
 
 Drop `--dry-run` to download into `public/assets/polyhaven/`. All assets are CC0.
-
-## Publishing
-
-The live site is https://bawani-food-center.vercel.app, hosted on Vercel. Pushing to
-GitHub does not update it yet. To publish a change, run:
-
-    npx vercel deploy --prod
